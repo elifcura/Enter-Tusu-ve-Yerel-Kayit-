@@ -1,0 +1,114 @@
+ <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Tuşu, Renk Şartı ve Silme Özelliği</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background-color: #f4f7f6; }
+        .container { max-width: 450px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #333; text-align: center; }
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 6px; outline: none; transition: border-color 0.3s; }
+        input:focus { border-color: #28a745; }
+        #addBtn { padding: 12px 20px; cursor: pointer; background-color: #28a745; color: white; border: none; border-radius: 6px; font-weight: bold; }
+        #addBtn:hover { background-color: #218838; }
+        ul { list-style: none; padding: 0; }
+        li { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px; 
+            margin-bottom: 8px; 
+            border-radius: 6px; 
+            border: 1px solid #eee; 
+            animation: fadeIn 0.3s ease;
+        }
+        .delete-btn { 
+            background-color: #dc3545; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 12px;
+        }
+        .delete-btn:hover { background-color: #c82333; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Yapılacaklar</h2>
+    
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Örn: Raporu hazırla Acil">
+        <button id="addBtn">Ekle</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    function elemanEkle() {
+        const text = taskInput.value.trim();
+
+        if (text === "") {
+            alert("Lütfen boş bırakmayın!");
+            return;
+        }
+
+        // 1. Liste elemanını (li) oluştur
+        const li = document.createElement("li");
+        
+        // Metin kısmını bir span içine alalım (butonla karışmaması için)
+        const textSpan = document.createElement("span");
+        textSpan.textContent = text;
+        li.appendChild(textSpan);
+
+        // 2. Sil butonunu oluştur
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Sil";
+        deleteBtn.className = "delete-btn";
+        
+        // Silme işlemi
+        deleteBtn.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(deleteBtn);
+
+        // 3. İster: Şartlı Biçimlendirme
+        if (text.includes("Acil")) {
+            li.style.backgroundColor = "#ffcccb"; // Açık kırmızı
+            li.style.borderColor = "#ffb3b3";
+            li.style.fontWeight = "bold";
+        } else {
+            li.style.backgroundColor = "#f9f9f9"; // Varsayılan gri tonu
+        }
+
+        taskList.appendChild(li);
+
+        // Temizlik ve Odaklanma
+        taskInput.value = "";
+        taskInput.focus();
+    }
+
+    // Tıklama ile ekleme
+    addBtn.addEventListener("click", elemanEkle);
+
+    // Enter tuşu ile ekleme
+    taskInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            elemanEkle();
+        }
+    });
+</script>
+
+</body>
+</html>
